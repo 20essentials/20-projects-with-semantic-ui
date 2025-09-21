@@ -1,0 +1,109 @@
+---
+import { baseUrl } from '@/utils/functions';
+const logo = baseUrl('/assets/semantic-ui.png');
+---
+
+<div class='scene'>
+  <div class='layeredText'>
+    <span>20 Projects With Semantic UI</span>
+    <div class='layers' aria-hidden='true'>
+      <div class='layer' style='--i: 1;'>20 Projects With Semantic UI</div>
+      <div class='layer' style='--i: 2;'>20 Projects With Semantic UI</div>
+      <div class='layer' style='--i: 3;'>20 Projects With Semantic UI</div>
+      <div class='layer' style='--i: 4;'>20 Projects With Semantic UI</div>
+      <div class='layer' style='--i: 5;'>20 Projects With Semantic UI</div>
+      <div class='layer' style='--i: 6;'>20 Projects With Semantic UI</div>
+      <div class='layer' style='--i: 7;'>20 Projects With Semantic UI</div>
+      <div class='layer' style='--i: 8;'>20 Projects With Semantic UI</div>
+      <div class='layer' style='--i: 9;'>20 Projects With Semantic UI</div>
+      <div class='layer' style='--i: 10;'>20 Projects With Semantic UI</div>
+      <div class='layer' style='--i: 11;'>20 Projects With Semantic UI</div>
+      <div class='layer' style='--i: 12;'>20 Projects With Semantic UI</div>
+      <div class='layer' style='--i: 13;'>20 Projects With Semantic UI</div>
+      <div class='layer' style='--i: 14;'>20 Projects With Semantic UI</div>
+      <div class='layer' style='--i: 15;'>20 Projects With Semantic UI</div>
+      <div class='layer' style='--i: 16;'>20 Projects With Semantic UI</div>
+      <div class='layer' style='--i: 17;'>20 Projects With Semantic UI</div>
+      <div class='layer' style='--i: 18;'>20 Projects With Semantic UI</div>
+      <div class='layer' style='--i: 19;'>20 Projects With Semantic UI</div>
+      <div class='layer' style='--i: 20;'>20 Projects With Semantic UI</div>
+      <div class='layer' style='--i: 21;'>20 Projects With Semantic UI</div>
+      <div class='layer' style='--i: 22;'>20 Projects With Semantic UI</div>
+      <div class='layer' style='--i: 23;'>20 Projects With Semantic UI</div>
+      <div class='layer' style='--i: 24;'>20 Projects With Semantic UI</div>
+    </div>
+  </div>
+
+  <img src={logo} alt='Logo' class='am-semantic-logo' />
+</div>
+
+<style>
+  @font-face {
+    font-family: 'Bitcount';
+    font-style: normal;
+    font-weight: 100 900;
+    font-display: swap;
+    src: url(/assets/bitcount.woff2) format('woff2');
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA,
+      U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193,
+      U+2212, U+2215, U+FEFF, U+FFFD;
+  }
+
+  .am-semantic-logo {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 4vmax;
+    bottom: -8vmax;
+    filter: drop-shadow(0 0 8px #0008);
+  }
+
+  .scene {
+    perspective: 86.04vmax;
+
+    * {
+      font-size: 3.6vmax;
+      transform-style: preserve-3d;
+
+      @media (width <= 1111px) and (orientation: portrait) {
+        font-size: 2.8vmax;
+      }
+    }
+  }
+
+  .layeredText {
+    --layers-count: 24;
+    --layer-offset: 0.07vmax;
+    position: relative;
+    font-family: 'Bitcount', monospace;
+    animation: wobble 18s infinite linear;
+
+    span {
+      color: transparent;
+      text-shadow: 0 0 0.1vmax #003;
+      font-variation-settings: 'wght' 900;
+    }
+
+    .layers,
+    .layer {
+      position: absolute;
+      inset: 0;
+    }
+
+    .layer {
+      --n: calc(var(--i) / var(--layers-count));
+      font-variation-settings: 'wght' calc(900 - var(--n) * 800);
+      transform: translateZ(calc(var(--i) * var(--layer-offset)));
+      color: hsl(200 30% calc(var(--n) * 100%));
+    }
+  }
+
+  @keyframes wobble {
+    from {
+      transform: rotate(0deg) rotateX(30deg) rotate(360deg);
+    }
+    to {
+      transform: rotate(360deg) rotateX(30deg) rotate(0deg);
+    }
+  }
+</style>

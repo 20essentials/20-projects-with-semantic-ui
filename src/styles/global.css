@@ -1,0 +1,63 @@
+:root {
+  --gradient: linear-gradient(to bottom, #fff, transparent);
+}
+
+
+
+body {
+  --sb-track-color: #0f3d69;
+  --sb-thumb-color: var(--gradient);
+  --sb-size: 0.7vmax;
+}
+
+*,
+*::after,
+*::before {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+
+}
+
+a,
+button,
+img {
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+}
+
+button {
+  background-color: transparent;
+  border: none;
+  outline: none;
+}
+
+body {
+  min-height: 100vh;
+  height: max-content;
+  width: 100%;
+  flex-direction: column;
+  overflow-x: hidden;
+}
+
+
+
+/***************************SCROLL***************************/
+
+body::-webkit-scrollbar {
+  width: var(--sb-size);
+}
+
+body::-webkit-scrollbar-track {
+  background: var(--sb-track-color);
+}
+
+body::-webkit-scrollbar-thumb {
+  background: var(--sb-thumb-color);
+}
+
+@supports not selector(::-webkit-scrollbar) {
+  body {
+    scrollbar-color: var(--sb-thumb-color) var(--sb-track-color);
+  }
+}

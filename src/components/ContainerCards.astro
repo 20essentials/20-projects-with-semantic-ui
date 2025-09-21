@@ -1,0 +1,276 @@
+---
+import { baseUrl } from '@/utils/functions';
+
+const arrayCards = [
+  {
+    title: 'Fleziz',
+    repo: 'https://github.com/20essentials/project-000-772',
+    localImage: '/assets/n772.avif',
+    id: '001'
+  },
+  {
+    title: 'Lub',
+    repo: 'https://github.com/20essentials/project-000-780',
+    localImage: '/assets/n780.avif',
+    id: '002'
+  },
+  {
+    title: 'Magnificente Glass',
+    repo: 'https://github.com/20essentials/project-000-786',
+    localImage: '/assets/n786.avif',
+    id: '003'
+  },
+  {
+    title: 'Lender',
+    repo: 'https://github.com/20essentials/project-000-795',
+    localImage: '/assets/n795.avif',
+    id: '004'
+  },
+  {
+    title: 'Phone 3D',
+    repo: 'https://github.com/20essentials/project-000-815',
+    localImage: '/assets/n815.avif',
+    id: '005'
+  },
+  {
+    title: 'TranslateZ Animation',
+    repo: 'https://github.com/20essentials/project-000-836',
+    localImage: '/assets/n836.avif',
+    id: '006'
+  },
+  {
+    title: 'Random Hex Colors',
+    repo: 'https://github.com/20essentials/project-000-846',
+    localImage: '/assets/n846.avif',
+    id: '007'
+  },
+  {
+    title: 'Standalone',
+    repo: 'https://github.com/20essentials/project-000-856',
+    localImage: '/assets/n856.avif',
+    id: '008'
+  },
+  {
+    title: 'Slider from Top Left',
+    repo: 'https://github.com/20essentials/project-000-867',
+    localImage: '/assets/n867.avif',
+    id: '009'
+  },
+  {
+    title: 'View + Hue Rotate',
+    repo: 'https://github.com/20essentials/project-000-877',
+    localImage: '/assets/n877.avif',
+    id: '010'
+  },
+  {
+    title: 'Ripple Follow',
+    repo: 'https://github.com/20essentials/project-000-886',
+    localImage: '/assets/n886.avif',
+    id: '011'
+  },
+  {
+    title: 'Vela',
+    repo: 'https://github.com/20essentials/project-000-895',
+    localImage: '/assets/n895.avif',
+    id: '012'
+  },
+  {
+    title: 'Cerrin',
+    repo: 'https://github.com/20essentials/project-000-906',
+    localImage: '/assets/n906.avif',
+    id: '013'
+  },
+  {
+    title: 'Duplex',
+    repo: 'https://github.com/20essentials/project-000-916',
+    localImage: '/assets/n916.avif',
+    id: '014'
+  },
+  {
+    title: 'Deep',
+    repo: 'https://github.com/20essentials/project-000-922',
+    localImage: '/assets/n922.avif',
+    id: '015'
+  },
+  {
+    title: 'Folin',
+    repo: 'https://github.com/20essentials/project-000-928',
+    localImage: '/assets/n928.avif',
+    id: '016'
+  },
+  {
+    title: 'Laberinto',
+    repo: 'https://github.com/20essentials/project-000-934',
+    localImage: '/assets/n934.avif',
+    id: '017'
+  },
+  {
+    title: 'Leaf Button',
+    repo: 'https://github.com/20essentials/project-000-949',
+    localImage: '/assets/n949.avif',
+    id: '018'
+  },
+  {
+    title: 'Glowing Letter',
+    repo: 'https://github.com/20essentials/project-000-955',
+    localImage: '/assets/n955.avif',
+    id: '019'
+  },
+  {
+    title: 'Horizontal Slider',
+    repo: 'https://github.com/20essentials/project-000-881',
+    localImage: '/assets/n881.avif',
+    id: '020'
+  }
+];
+
+const HEX_CHARS = '0123456789ABCDEF';
+const HEX_COLOR_LENGTH = 6;
+
+const getRandomInt = (max: number) => ~~(Math.random() * max);
+
+const getRandomHex = () =>
+  `#${Array.from(
+    { length: HEX_COLOR_LENGTH },
+    () => HEX_CHARS[getRandomInt(16)]
+  ).join('')}`;
+
+const getRandomLinearGradient = () => {
+  return `linear-gradient(${getRandomInt(360)}deg, ${getRandomHex()}, ${getRandomHex()}, ${getRandomHex()})`;
+};
+---
+
+<section class='am-container-cards'>
+  <div class='spacer'></div>
+  <div class='wrapper center'>
+    <div class='slider'>
+      {
+        arrayCards.map(({ id, localImage, repo, title }, i) => (
+          <div
+            style={{ '--bg': getRandomLinearGradient() }}
+            class='slide center'
+            title={title}
+            data-anchor={repo}
+          >
+            <img class='am-img' src={baseUrl(localImage)} alt={title} />
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<script>
+  document.addEventListener('click', e => {
+    const target = e.target as HTMLElement;
+    const slide = target.closest('.slide') as HTMLElement;
+    if (slide) {
+      const anchor = slide.dataset.anchor;
+      if (anchor) window.open(anchor, '_blank');
+    }
+  })
+</script>
+
+<style>
+  .wrapper {
+    width: 100%;
+    height: 100vh;
+
+    * {
+      pointer-events: none;
+    }
+  }
+
+  .slider {
+    width: 19.53vmax;
+    height: 19.53vmax;
+    perspective: 32.55vmax;
+
+    position: relative;
+  }
+
+  .slider:after {
+    position: absolute;
+    content: '';
+    top: -1.04vmax;
+    bottom: -1.04vmax;
+    right: -1.04vmax;
+    left: -1.04vmax;
+    outline: 0.1vmax dashed var(--light);
+    border-radius: 0.65vmax;
+  }
+
+  .slide {
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    top: 0;
+    left: 0;
+    backface-visibility: hidden;
+    pointer-events: auto;
+
+    .am-img {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+  }
+
+  .panel {
+    height: 50vh;
+  }
+</style>
+
+<script>
+  import { gsap } from 'gsap';
+  import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+  console.clear();
+  gsap.registerPlugin(ScrollTrigger);
+
+  const slides = gsap.utils.toArray<HTMLElement>('.slide');
+  const delay = 0.5;
+
+  const tl = gsap.timeline({
+    defaults: {
+      ease: 'power1.inOut',
+      transformOrigin: 'center center -150px'
+    },
+    scrollTrigger: {
+      trigger: '.wrapper',
+      start: 'top top',
+      end: '+=' + (slides.length - 1) * 50 + '%',
+      pin: true,
+      scrub: true
+    }
+  });
+
+  gsap.set(slides, {
+    rotationX: (i: number) => (i ? -90 : 0),
+    transformOrigin: 'center center -150px'
+  });
+
+  slides.forEach((slide, i) => {
+    const nextSlide = slides[i + 1];
+    if (!nextSlide) return;
+
+    //@ts-ignore
+    tl.to(
+      slide,
+      {
+        rotationX: 90,
+        onComplete: () => gsap.set(slide, { rotationX: -90 })
+      },
+      '+=' + delay
+    ).to(
+      nextSlide,
+      {
+        rotationX: 0
+      },
+      '<'
+    );
+  });
+
+  tl.to({}, { duration: delay });
+</script>
